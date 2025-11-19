@@ -1,0 +1,13 @@
+{
+  "name": "foodrecipe",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"npm:backend\" \"npm:frontend\"",
+    "backend": "cd backend && npm run dev",
+    "frontend": "cd frontend/food-blog-app && npm run dev"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}

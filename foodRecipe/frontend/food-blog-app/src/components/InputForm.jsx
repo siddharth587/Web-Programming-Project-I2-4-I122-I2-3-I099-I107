@@ -21,19 +21,41 @@ export default function InputForm({setIsOpen}) {
 
   return (
     <>
-        <form className='form' onSubmit={handleOnSubmit}>
-            <div className='form-control'>
-                <label>Email</label>
-                <input type="email" className='input' onChange={(e)=>setEmail(e.target.value)} required></input>
-            </div>
-            <div className='form-control'>
-                <label>Password</label>
-                <input type="password" className='input' onChange={(e)=>setPassword(e.target.value)} required></input>
-            </div>
-            <button type='submit'>{(isSignUp) ? "Sign Up": "Login"}</button><br></br>
-          { (error!="") && <h6 className='error'>{error}</h6>}<br></br>
-            <p onClick={()=>setIsSignUp(pre=>!pre)}>{(isSignUp) ? "Already have an account": "Create new account"}</p>
-        </form>
+     <div className="form-wrapper">
+  <form className="form" onSubmit={handleOnSubmit}>
+    {/* Optional header bar */}
+    <div className="form-header"></div>
+
+    <div className="form-control">
+      <label>Email</label>
+      <input
+        type="email"
+        className="input"
+        onChange={(e) => setEmail(e.target.value)}
+        required
+      />
+    </div>
+
+    <div className="form-control">
+      <label>Password</label>
+      <input
+        type="password"
+        className="input"
+        onChange={(e) => setPassword(e.target.value)}
+        required
+      />
+    </div>
+
+    <button type="submit">{isSignUp ? "Sign Up" : "Login"}</button>
+
+    {error !== "" && <h6 className="error">{error}</h6>}
+
+    <p onClick={() => setIsSignUp((pre) => !pre)}>
+      {isSignUp ? "Already have an account" : "Create new account"}
+    </p>
+  </form>
+</div>
+
     </>
   )
 }
